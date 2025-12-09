@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr" th:replace="base :: html" xmlns:th="http://www.thymeleaf.org">
+
+<div class="container" th:fragment="content">
+    <h1>Avis</h1>
+    <div class="avis-page">
+
+        <section class="avis-list">
+            <h3>Commentaires</h3>
+
+            <div th:each="avis : ${avisList}" class="avis-card">
+
+                <div class="avis-title" th:text="${avis.titre}"></div>
+
+                <div class="avis-date">
+                    Publié le :
+                    <span th:text="${avis.datePublication}"></span>
+                </div>
+
+                <div class="avis-content" th:text="${avis.contenu}"></div>
+
+                <form th:action="@{'/avis/delete/' + ${avis.id}}" method="post">
+                    <button type="submit" class="delete-btn">Supprimer</button>
+                </form>
+
+            </div>
+        </section>
+
+        <section class="form-container">
+            <h3>Ajouter un avis</h3>
+
+            <form th:action="@{/avis}" method="post">
+
+                <label for="titre">Titre</label>
+                <input type="text" id="titre" name="titre" required>
+
+                <label for="contenu">Contenu</label>
+                <textarea id="contenu" name="contenu" required></textarea>
+
+                <button type="submit">Publier</button>
+            </form>
+        </section>
+
+    </div>
+</div>
+</html>

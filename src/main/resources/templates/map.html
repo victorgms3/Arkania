@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr" th:replace="base :: html" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<meta charset="UTF-8">
+<title>Carte du Monde</title>
+<style>
+    .zone {
+        position: absolute;
+        cursor: pointer;
+    }
+
+    .map-container {
+        position: relative;
+        width: 1000px;  /* adapte à ta map */
+        margin: auto;
+    }
+
+    .zone:hover {
+        outline: 3px solid yellow;
+    }
+</style>
+
+<body>
+
+<h1 style="text-align: center;">Choisis une zone</h1>
+
+<div class="map-container">
+    <img th:src="@{/img/map.png}" style="width: 100%;">
+
+    <!-- Zone Hiver -->
+    <div class="zone"
+         style="top: 120px; left: 200px; width: 150px; height: 150px;"
+         th:onclick="|window.location.href='@{/zone/hiver}'|">
+    </div>
+
+    <!-- Zone Été -->
+    <div class="zone"
+         style="top: 350px; left: 600px; width: 150px; height: 150px;"
+         th:onclick="|window.location.href='@{/zone/ete}'|">
+    </div>
+
+    <!-- Zone Automne -->
+    <div class="zone"
+         style="top: 200px; left: 800px; width: 160px; height: 160px;"
+         th:onclick="|window.location.href='@{/zone/automne}'|">
+    </div>
+
+    <!-- Zone Printemps -->
+    <div class="zone"
+         style="top: 450px; left: 300px; width: 160px; height: 160px;"
+         th:onclick="|window.location.href='@{/zone/printemps}'|">
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr" th:replace="base :: html" xmlns:th="http://www.thymeleaf.org">
+
+<div class="container" th:fragment="content">
+    <div class="container mt-4">
+        <h2>Bienvenue dans le jeu Arkania !</h2>
+        <p>Plongez dans un univers fascinant où la magie et la technologie s'entremêlent. Explorez des terres mystérieuses, affrontez des créatures légendaires et découvrez les secrets des Anciens.</p>
+        <p>Choisissez votre nation, développez vos compétences et forgez votre destinée dans ce monde en perpétuelle évolution.</p>
+
+        <!-- Bouton de départ: on intercepte le clic pour lancer l'animation -->
+        <a id="startAdventureBtn" class="btn btn-primary" th:href="@{/map}">Commencer l'aventure</a>
+        <noscript>
+            <!-- Fallback si JS désactivé -->
+            <a class="btn btn-secondary mt-2" th:href="@{/map}">Continuer vers la carte</a>
+        </noscript>
+    </div>
+
+    <!-- Overlay d'intro avec animation et révélation de la carte -->
+    <div id="introOverlay" aria-hidden="true" style="display:none">
+        <div class="intro-backdrop"></div>
+        <div class="intro-stage" role="dialog" aria-live="polite" aria-label="Introduction de l'aventure">
+            <div id="introText" class="intro-text">L'aventure commence...</div>
+            <img id="mapImage" class="intro-map" th:src="@{/img/map.png}" alt="Carte du monde" />
+            <button id="skipBtn" type="button" class="btn btn-light intro-skip" title="Passer l'animation (Échap)">Passer</button>
+            <a id="continueBtn" class="btn btn-success intro-continue" th:href="@{/map}" style="display:none">Entrer sur la carte</a>
+        </div>
+    </div>
+
+    <style>
+        /* Overlay plein écran */
+        #introOverlay { position: fixed; inset: 0; z-index: 1050; }
+        .intro-backdrop { position: absolute; inset: 0; background: radial-gradient(ellipse at center, #0b0f1a 0%, #05070c 70%, #000 100%); opacity: 0; animation: fadeIn 500ms ease forwards; }
+        .intro-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 24px; text-align: center; color: #fff; }
+        .intro-text { font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: clamp(24px, 4vw, 42px); opacity: 0; }
+        .intro-map { width: min(90vw, 1100px); max-height: 80vh; object-fit: contain; opacity: 0; transform: scale(1.06); box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 2px rgba(255,255,255,0.05) inset; border-radius: 8px; }
+        .intro-skip { position: absolute; top: 16px; right: 16px; opacity: 0.85; }
+        .intro-continue { position: absolute; bottom: 32px; opacity: 0; }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+        @keyframes fadeOut { from { opacity: 1 } to { opacity: 0 } }
+        @keyframes popIn { 0% { opacity: 0; transform: translateY(8px) scale(0.98) } 100% { opacity: 1; transform: translateY(0) scale(1) } }
+        @keyframes mapReveal { 0% { opacity: 0; transform: scale(1.06) } 100% { opacity: 1; transform: scale(1) } }
+    </style>
+
+    <script>
+        (function() {
+            const overlay = document.getElementById('introOverlay');
+            const startBtn = document.getElementById('startAdventureBtn');
+            const introText = document.getElementById('introText');
+            const mapImg = document.getElementById('mapImage');
+            const skipBtn = document.getElementById('skipBtn');
+            const continueBtn = document.getElementById('continueBtn');
+
+            if (!startBtn) return;
+
+            // Précharge l'image de la carte pour éviter le flash
+            const preload = new Image();
+            preload.src = mapImg.getAttribute('src');
+
+            const goToMap = () => { window.location.href = continueBtn.getAttribute('href'); };
+            const showOverlay = () => { overlay.style.display = 'block'; overlay.setAttribute('aria-hidden','false'); };
+            const hideOverlay = () => { overlay.style.display = 'none'; overlay.setAttribute('aria-hidden','true'); };
+
+            const playSequence = () => {
+                showOverlay();
+                // 1) Texte d'intro
+                introText.style.animation = 'popIn 600ms ease forwards';
+
+                // 2) Affiche la carte
+                const showMap = () => {
+                    mapImg.style.animation = 'mapReveal 900ms cubic-bezier(.2,.7,.2,1) forwards';
+                };
+
+                // 3) Affiche le bouton continuer
+                const showContinue = () => {
+                    continueBtn.style.display = 'inline-block';
+                    continueBtn.style.animation = 'fadeIn 400ms ease forwards';
+                };
+
+                // Chaînage temporel
+                setTimeout(showMap, 1000);      // après le texte
+                setTimeout(showContinue, 2100); // un peu après la carte
+
+                // Fallback: si rien ne s'est passé en 6s, navigue quand même
+                setTimeout(() => {
+                    if (overlay.getAttribute('aria-hidden') === 'false' && continueBtn.style.display === 'none') {
+                        goToMap();
+                    }
+                }, 6000);
+            };
+
+            startBtn.addEventListener('click', function(e) {
+                // Empêche la navigation immédiate pour jouer l'animation
+                e.preventDefault();
+                playSequence();
+            });
+
+            // Bouton Passer
+            skipBtn.addEventListener('click', function() { goToMap(); });
+
+            // Touche Echap pour passer
+            document.addEventListener('keydown', function(ev) {
+                if (ev.key === 'Escape' && overlay.style.display === 'block') {
+                    goToMap();
+                }
+            });
+        })();
+    </script>
+
+</div>
+</html>

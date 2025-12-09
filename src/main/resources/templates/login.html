@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr" th:replace="base :: html" xmlns:th="http://www.thymeleaf.org">
+<div class="container" th:fragment="content">
+    <div id="pixel-login">
+
+        <div class="container">
+
+            <div class="pixel-box">
+                <form action="/arkania/login" method="post">
+                    <h2>Connexion</h2>
+
+                    <p th:if="${error}" class="alert alert-danger">Identifiants incorrects. Veuillez réessayer.</p>
+                    <p th:if="${registered}" class="alert alert-success">Inscription réussie ! Vous pouvez maintenant vous connecter.</p>
+
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                    <label for="username">Utilisateur
+                        <input required class="form-control" id="username" name="username" type="text">
+                    </label>
+
+                    <label for="password">Mot de passe
+                        <input required class="form-control" id="password" name="password" type="password">
+                    </label>
+
+                    <button class="btn">Connexion</button>
+                    <div class="text-center mt-3">
+                        <a class="btn btn-secondary" th:href="@{/arkania/register}">
+                            Pas encore inscrit ? Créer un compte
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="footer-text">
+            Connectez-vous<br>
+        </div>
+
+    </div>
+</div>
+</html>

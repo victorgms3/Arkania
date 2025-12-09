@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr" th:replace="base :: html" xmlns:th="http://www.thymeleaf.org">
+<!--<style>-->
+<!--    body {-->
+<!--        margin: 0;-->
+<!--        padding: 0;-->
+<!--        background: #000;-->
+<!--        display: flex;-->
+<!--        justify-content: center;-->
+<!--        align-items: center;-->
+<!--        height: 100vh;-->
+<!--        font-family: Arial, sans-serif;-->
+<!--    }-->
+
+<!--    .electric-border {-->
+<!--        &#45;&#45;electric-border-color: #7df9ff;-->
+<!--        &#45;&#45;eb-border-width: 4px;-->
+<!--        position: relative;-->
+<!--        border-radius: 20px;-->
+<!--        overflow: visible;-->
+<!--        isolation: isolate;-->
+<!--        display: inline-block;-->
+<!--    }-->
+
+<!--    .eb-content {-->
+<!--        position: relative;-->
+<!--        border-radius: inherit;-->
+<!--        z-index: 1;-->
+<!--    }-->
+
+<!--    .eb-layers {-->
+<!--        position: absolute;-->
+<!--        inset: 0;-->
+<!--        border-radius: inherit;-->
+<!--        pointer-events: none;-->
+<!--        z-index: 2;-->
+<!--    }-->
+
+<!--    .eb-stroke,-->
+<!--    .eb-glow-1,-->
+<!--    .eb-glow-2,-->
+<!--    .eb-background-glow {-->
+<!--        position: absolute;-->
+<!--        inset: 0;-->
+<!--        border-radius: inherit;-->
+<!--        pointer-events: none;-->
+<!--        box-sizing: border-box;-->
+<!--    }-->
+
+<!--    .eb-stroke {-->
+<!--        border: var(&#45;&#45;eb-border-width) solid var(&#45;&#45;electric-border-color);-->
+<!--    }-->
+
+<!--    .eb-glow-1 {-->
+<!--        border: var(&#45;&#45;eb-border-width) solid rgba(125, 249, 255, 0.6);-->
+<!--        opacity: 0.5;-->
+<!--        filter: blur(2px);-->
+<!--    }-->
+
+<!--    .eb-glow-2 {-->
+<!--        border: var(&#45;&#45;eb-border-width) solid rgba(125, 249, 255, 0.9);-->
+<!--        opacity: 0.5;-->
+<!--        filter: blur(6px);-->
+<!--    }-->
+
+<!--    .eb-background-glow {-->
+<!--        z-index: -1;-->
+<!--        transform: scale(1.08);-->
+<!--        filter: blur(32px);-->
+<!--        opacity: 0.3;-->
+<!--        background: linear-gradient(-30deg, #7df9ff, transparent, #00eaff);-->
+<!--    }-->
+
+<!--    /* Image */-->
+<!--    .map-img {-->
+<!--        width: 600px;-->
+<!--        height: auto;-->
+<!--        border-radius: 20px;-->
+<!--        display: block;-->
+<!--    }-->
+
+<!--    /* SVG invisible */-->
+<!--    svg#electricFilter {-->
+<!--        position: fixed;-->
+<!--        left: -10000px;-->
+<!--        top: -10000px;-->
+<!--        width: 10px;-->
+<!--        height: 10px;-->
+<!--        opacity: 0.01;-->
+<!--        pointer-events: none;-->
+<!--    }-->
+<!--</style>-->
+<!--</head>-->
+
+<!--<body>-->
+
+<!--&lt;!&ndash; Définition du filtre &ndash;&gt;-->
+<!--<svg id="electricFilter">-->
+<!--    <defs>-->
+<!--        <filter id="electricEffect">-->
+<!--            <feTurbulence id="turb" type="turbulence" baseFrequency="0.03" numOctaves="2" seed="2" />-->
+<!--            <feDisplacementMap in="SourceGraphic" scale="25" />-->
+<!--        </filter>-->
+<!--    </defs>-->
+<!--</svg>-->
+
+<!--&lt;!&ndash; Card électrique &ndash;&gt;-->
+<!--<div class="electric-border">-->
+<!--    <div class="eb-layers">-->
+<!--        <div class="eb-stroke"></div>-->
+<!--        <div class="eb-glow-1"></div>-->
+<!--        <div class="eb-glow-2"></div>-->
+<!--        <div class="eb-background-glow"></div>-->
+<!--    </div>-->
+
+<!--    <div class="eb-content">-->
+<!--        <img src="/img/map.webp"-->
+<!--             alt="Map Arkania"-->
+<!--             class="map-img">-->
+<!--    </div>-->
+<!--</div>-->
+<!--</div>-->
+
+<div th:replace="fragments "></div>
+</html>

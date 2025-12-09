@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr" th:replace="base :: html" xmlns:th="http://www.thymeleaf.org">
+<div class="container" th:fragment="content">
+    <nav class="navbar navbar-expand-lg">
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/admin/objets}">Objets</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/admin/monstre}">Monstres</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/admin/joueur}">Joueur</a></li>
+            </ul>
+        </div>
+    </nav>
+    <h1 class="my-4">Administration - Objets</h1>
+
+    <div class="alert alert-info" th:if="${#lists.isEmpty(objets)}">
+        Aucun objet trouvé.
+    </div>
+
+    <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#createObjetModal">
+        Ajouter un objet
+    </button>
+    <!-- Modal -->
+    <div class="modal fade" id="createObjetModal" tabindex="-1" aria-labelledby="createObjetModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <!-- HEADER -->
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="createObjetModalLabel">Créer un nouvel objet</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- BODY -->
+                <div class="modal-body">
+                    <form th:action="@{/admin/objets/create}" method="post" id="createObjetForm">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                        <div class="mb-3">
+                            <label class="col-form-label">Nom :</label>
+                            <input type="text" name="nom" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="col-form-label">Description :</label>
+                            <input type="text" name="description" class="form-control" required>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- FOOTER -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+
+                    <!-- Bouton "Créer" qui soumet le form -->
+                    <button type="submit" class="btn btn-primary" form="createObjetForm">Créer</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!--    formualaire de creation:-->
+    <div th:if="${!#lists.isEmpty(objets)}">
+        <div class="table-responsive">
+            <table class="table table-striped align-middle table-bordered">
+                <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+
+                    <th>Nom</th>
+                    <th>Description</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="obj : ${objets}">
+                    <td th:text="${obj.id}">1</td>
+
+                    <td>
+                        <input class="form-control" type="text" name="nom" th:value="${obj.nom}"
+                               th:attr="form=${'upd_' + obj.id}" required>
+                    </td>
+                    <td>
+                        <input class="form-control" type="text" name="description" th:value="${obj.description}"
+                               th:attr="form=${'upd_' + obj.id}" required>
+                    </td>
+                    <td class="text-end">
+
+                        <!-- Formulaire de mise à jour -->
+                        <form th:attr="id=${'upd_' + obj.id}"
+                              th:action="@{'/admin/objets/' + ${obj.id} + '/update'}" method="post"></form>
+                        <input type="hidden" th:form="${'upd_' + obj.id}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <button type="submit" class="btn btn-sm btn-primary"
+                                th:attr="form=${'upd_' + obj.id}">Mettre à jour
+                        </button>
+
+                        <!-- Formulaire de suppression -->
+                        <form th:action="@{'/admin/objets/' + ${obj.id} + '/delete'}" method="post" class="d-inline">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit" class="btn btn-sm btn-outline-danger ms-2"
+                                    onclick="return confirm('Supprimer cet objet ?');">Supprimer
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-4">
+    </div>
+</div>
+</html>

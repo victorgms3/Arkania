@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr" th:replace="base :: html" xmlns:th="http://www.thymeleaf.org">
+<div class="container" th:fragment="content">
+    <h1>Instructions</h1>
+    <h3>Instructions fictives</h3>
+    <br>
+
+    <section>
+        <h3>Objectif du jeu</h3>
+        <p>Incarnez un aventurier chargé d'explorer les régions d'Arkania, résoudre des quêtes, améliorer votre équipement et découvrir les secrets des anciennes cités. Votre progression se mesure en réputation, équipement et maîtrise des techniques.</p>
+    </section>
+
+    <section>
+        <h3>Contrôles</h3>
+        <ul>
+            <li>Déplacement : flèches du clavier ou touches ZQSD.</li>
+            <li>Interagir : touche <strong>E</strong> (ouvrir coffre, parler, ramasser objet).</li>
+            <li>Inventaire : touche <strong>I</strong> (équiper/consommer objets).</li>
+            <li>Menu de quêtes : touche <strong>J</strong>.</li>
+            <li>Raccourcis d'action : touches numériques 1–5 pour compétences rapides.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>Système de combat</h3>
+        <p>Les combats sont semi-tour par tour : chaque action consomme des points d'endurance (PE). Choisir entre attaque, défense, compétence spéciale ou fuite :</p>
+        <ul>
+            <li>Attaque légère : faible coût, priorité élevée.</li>
+            <li>Attaque lourde : plus de dégâts, risque d'ouvrir une fenêtre de contre-attaque.</li>
+            <li>Compétence : effets variés (soin, buffs, AoE) avec temps de recharge.</li>
+            <li>Défense : réduit les dégâts reçus et restaure un peu d'endurance.</li>
+        </ul>
+        <p>Les ennemis ont comportements distincts (patrouille, embuscade, fuite). Adapter la stratégie en fonction de leur type.</p>
+    </section>
+
+    <section>
+        <h3>Progression et compétences</h3>
+        <ul>
+            <li>Gagner de l'expérience permet de débloquer des points de compétence.</li>
+            <li>Arbres de compétences : Combat, Survie, Artisanat. Les choix sont permanents pour une partie donnée.</li>
+            <li>Reputation : accomplir des quêtes et aider des factions influe sur l'accès à certains équipements et zones.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>Inventaire, objets et craft</h3>
+        <ul>
+            <li>Chaque objet a un poids ; dépasser la capacité réduit la vitesse et la précision.</li>
+            <li>Les matériaux peuvent être combinés à un établi pour créer ou améliorer des armes et armures.</li>
+            <li>Les objets rares peuvent avoir des effets passifs ou activables (résistance élémentaire, bonus critique...).</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>Quêtes et dialogues</h3>
+        <p>Les quêtes principales font progresser l'histoire ; les quêtes secondaires offrent récompenses et lore. Les choix de dialogue peuvent :</p>
+        <ul>
+            <li>Changer la fin d'une quête ou les récompenses.</li>
+            <li>Ouvrir/fermer des lignes de quête annexes.</li>
+            <li>Influencer la réputation auprès des factions.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>Sauvegarde et difficultés</h3>
+        <ul>
+            <li>Sauvegarde automatique aux camps et points de repos. Sauvegardes manuelles possibles via menu.</li>
+            <li>Modes de difficulté : Normal (équilibré), Difficile (ennemis plus agressifs, ressources limitées), Exploration (combat réduit, focus sur histoire).</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>Conseils pratiques</h3>
+        <ul>
+            <li>Explorez lentement : certains trésors sont cachés derrière des puzzles environnementaux.</li>
+            <li>Conservez toujours un kit de soin et des rations pour les zones longues.</li>
+            <li>Adapter l'équipement selon les ennemis (résistances élémentaires).</li>
+            <li>Utilisez la furtivité pour éviter des combats trop coûteux.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>Notes de conception</h3>
+        <p>Les mécaniques ci‑dessus visent un équilibre entre exploration, prise de décision et progression durable. Elles permettent des parties variées selon l'approche du joueur (combat pur, diplomatie, craft).</p>
+    </section>
+</div>
+</html>

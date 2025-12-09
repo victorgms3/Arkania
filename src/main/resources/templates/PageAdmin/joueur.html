@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr" th:replace="base :: html" xmlns:th="http://www.thymeleaf.org">
+<div class="container" th:fragment="content">
+    <nav class="navbar navbar-expand-lg">
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/admin/objets}">Objets</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/admin/monstre}">Monstres</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/admin/joueur}">Joueur</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <h1 class="my-4">Administration - Joueurs</h1>
+
+    <!-- FORMULAIRE AJOUT (sans fond blanc) -->
+    <div class="mb-4 p-3 border border-2 rounded-3" style="background: transparent;">
+        <h2 class="h5 mb-3">Ajouter un joueur</h2>
+        <form th:action="@{/admin/joueur/create}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+            <div class="row g-3 mb-2">
+                <div class="col-md-6">
+                    <label class="form-label">Nom</label>
+                    <input type="text" name="nom" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Prénom</label>
+                    <input type="text" name="prenom" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-2">
+                <div class="col-md-6">
+                    <label class="form-label">Pseudo</label>
+                    <input type="text" name="pseudo" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Mot de passe</label>
+                    <input type="password" name="motDePasseHash" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label d-block">Rôle</label>
+                    <div class="btn-group" role="group" aria-label="Choix du rôle">
+                        <input type="radio" class="btn-check" name="role" id="roleJoueur" value="JOUEUR" checked>
+                        <label class="btn btn-outline-primary" for="roleJoueur">Joueur</label>
+
+                        <input type="radio" class="btn-check" name="role" id="roleAdmin" value="ADMIN">
+                        <label class="btn btn-outline-danger" for="roleAdmin">Admin</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success">Créer</button>
+        </form>
+    </div>
+
+    <!-- TABLEAU LISTE DES JOUEURS -->
+    <div class="table-responsive">
+        <table class="table table-striped align-middle table-bordered">
+            <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Pseudo</th>
+                <th>Email</th>
+                <th class="text-end">Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="j : ${joueur}">
+                <td th:text="${j.id}"></td>
+
+                <!-- Inputs liés à un formulaire de mise à jour par ligne -->
+                <td>
+                    <input type="text" class="form-control" name="nom" th:value="${j.nom}"
+                           th:attr="form=${'upd_' + j.id}">
+                </td>
+                <td>
+                    <input type="text" class="form-control" name="prenom" th:value="${j.prenom}"
+                           th:attr="form=${'upd_' + j.id}">
+                </td>
+                <td>
+                    <input type="text" class="form-control" name="pseudo" th:value="${j.pseudo}"
+                           th:attr="form=${'upd_' + j.id}">
+                </td>
+                <td>
+                    <input type="email" class="form-control" name="email" th:value="${j.email}"
+                           th:attr="form=${'upd_' + j.id}">
+                </td>
+
+                <td class="text-end">
+                    <!-- Formulaire Update par ligne -->
+                    <form th:attr="id=${'upd_' + j.id}"
+                          th:action="@{'/admin/joueur/' + ${j.id} + '/update'}" method="post"></form>
+                    <input type="hidden" th:form="${'upd_' + j.id}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <button class="btn btn-primary btn-sm" type="submit" th:attr="form=${'upd_' + j.id}">Modifier</button>
+
+                    <!-- Formulaire Delete -->
+                    <form th:action="@{'/admin/joueur/' + ${j.id} + '/delete'}" method="post" class="d-inline">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                        <button class="btn btn-danger btn-sm" type="submit" onclick="return confirm('Supprimer ce joueur ?');">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</html>

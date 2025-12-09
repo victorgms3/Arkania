@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr" th:replace="base :: html" xmlns:th="http://www.thymeleaf.org">
+<div class="container" th:fragment="content">
+    <div class="row mt-4">
+        <div class="col-12 col-lg-8 mx-auto">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Profil du joueur</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row align-items-center mb-4">
+                        <div class="col-auto">
+                            <img src="/img/LogoAccount.png" alt="Avatar" class="rounded-circle"
+                                 style="width:72px;height:72px;object-fit:cover;">
+                        </div>
+                        <div class="col">
+                            <h4 class="mb-0" th:text="${joueur.pseudo}">Pseudo</h4>
+                            <small class="text-muted">Membre depuis <span
+                                    th:text="${#temporals.format(joueur.dateCreation, 'dd/MM/yyyy HH:mm')}">date</span></small>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <tbody>
+                            <tr>
+                                <th style="width: 220px;">Nom</th>
+                                <td th:text="${joueur.nom}">Nom</td>
+                            </tr>
+                            <tr>
+                                <th>Prénom</th>
+                                <td th:text="${joueur.prenom}">Prénom</td>
+                            </tr>
+                            <tr>
+                                <th>Pseudo</th>
+                                <td th:text="${joueur.pseudo}">Pseudo</td>
+                            </tr>
+                            <tr>
+                                <th>Email</th>
+                                <td><a th:href="${'mailto:' + joueur.email}" th:text="${joueur.email}">email</a></td>
+                            </tr>
+                            <tr>
+                                <th>Monstres</th>
+                                <td th:text="${joueur.equipeMonstres.size()}"></td>
+                                <td>
+                                    <span th:each="m : ${joueur.equipeMonstres}">
+                                        <span th:text="${m.nom}">
+                                        </span>&nbsp;&nbsp;
+                                    </span>
+                                </td>
+                            </tr>
+                            <!--                            &nbsp;&nbsp; :-> pour ajouter un espace entre les noms des monstres-->
+                            <tr>
+                                <th>Nombre de combats</th>
+                                <td th:text="${joueur.combats != null ? #lists.size(joueur.combats) : 0}">0</td>
+                            </tr>
+                            <tr>
+                                <th>Nombre d'avis</th>
+                                <td th:text="${joueur.avis != null ? #lists.size(joueur.avis) : 0}">0</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <button class="btn btn-primary"
+                        th:onclick="|window.location.href='@{/jeu}'|">
+                    Jouer
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Message si aucun joueur (sécurité) -->
+    <div class="alert alert-warning mt-4" th:if="${joueur} == null">
+        Impossible de charger les informations du joueur.
+    </div>
+
+    <div class="mt-3">
+        <a class="btn btn-outline-secondary" th:href="@{/accueil}">Retour à l'accueil</a>
+    </div>
+</div>
+</html>

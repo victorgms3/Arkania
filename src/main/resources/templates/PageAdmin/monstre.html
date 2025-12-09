@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr" th:replace="base :: html" xmlns:th="http://www.thymeleaf.org">
+<div class="container" th:fragment="content">
+    <nav class="navbar navbar-expand-lg">
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/admin/objets}">Objets</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/admin/monstre}">Monstres</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/admin/joueur}">Joueur</a></li>
+            </ul>
+        </div>
+    </nav>
+    <h1 class="my-4">Administration - Monstres</h1>
+
+    <div class="alert alert-info" th:if="${#lists.isEmpty(monstres)}">
+        Aucun monstre trouvé.
+    </div>
+
+    <!-- Bouton pour ouvrir le modal de création -->
+    <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#createMonstreModal">
+        Ajouter un monstre
+    </button>
+
+    <!-- Modal création -->
+    <div class="modal fade" id="createMonstreModal" tabindex="-1" aria-labelledby="createMonstreModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="createMonstreModalLabel">Créer un nouveau monstre</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form th:action="@{/admin/monstre/create}" method="post" id="createMonstreForm">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                        <div class="mb-3">
+                            <label class="col-form-label">Nom :</label>
+                            <input type="text" name="nom" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="col-form-label">Espèce :</label>
+                            <select name="especeId" class="form-select">
+                                <option value="" selected>-- Aucun --</option>
+                                <option th:each="e : ${especeMonstres}" th:value="${e.id}" th:text="${e.nom}"></option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="col-form-label">Propriétaire :</label>
+                            <select name="proprietaireId" class="form-select">
+                                <option value="" selected>-- Aucun --</option>
+                                <option th:each="j : ${joueurs}" th:value="${j.id}" th:text="${j.pseudo}"></option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="col-form-label">Techniques :</label>
+                            <select name="techniqueIds" class="form-select" multiple size="5">
+                                <option th:each="t : ${techniques}" th:value="${t.id}"
+                                        th:text="${t.nom}"></option>
+                            </select>
+                            <div class="form-text">Maintenez Ctrl/Cmd pour sélectionner plusieurs éléments.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="col-form-label">Zones :</label>
+                            <select name="zoneIds" class="form-select" multiple size="5">
+                                <option th:each="z : ${zones}" th:value="${z.id}"
+                                        th:text="${z.nom}"></option>
+                            </select>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-primary" form="createMonstreForm">Créer</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Table des monstres -->
+    <div th:if="${!#lists.isEmpty(monstres)}">
+        <div class="table-responsive">
+            <table class="table table-striped align-middle table-bordered">
+                <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Espèce</th>
+                    <th>Propriétaire</th>
+                    <th>Techniques</th>
+                    <th>Zones</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="m : ${monstres}">
+                    <td th:text="${m.id}">1</td>
+
+                    <td>
+                        <input class="form-control" type="text" name="nom" th:value="${m.nom}"
+                               th:attr="form=${'upd_' + m.id}" required>
+                    </td>
+
+                    <td>
+                        <select name="especeId" class="form-select" th:attr="form=${'upd_' + m.id}">
+                            <!-- Option vide si pas d'espèce assignée -->
+                            <option value="" th:if="${m.espece == null}" selected>-- Aucune --</option>
+
+                            <!-- Options espèces -->
+                            <option th:each="e : ${especeMonstres}" th:value="${e.id}" th:text="${e.nom}"
+                                    th:selected="${m.espece != null} ? ${e.id == m.espece.id} : false"></option>
+                        </select>
+                    </td>
+
+                    <td>
+                        <select name="proprietaireId" class="form-select" th:attr="form=${'upd_' + m.id}">
+                            <!-- Option vide si pas de joueur assigné -->
+                            <option value="" th:if="${m.proprietaire == null}" selected>-- Aucun --</option>
+
+                            <!-- Options joueurs -->
+                            <option th:each="j : ${joueurs}" th:value="${j.id}" th:text="${j.pseudo}"
+                                    th:selected="${m.proprietaire != null} ? ${j.id == m.proprietaire.id} : false"></option>
+                        </select>
+                    </td>
+
+                    <td>
+                        <select name="techniqueIds" class="form-select" th:attr="form=${'upd_' + m.id}" multiple size="5">
+                            <option th:each="t : ${techniques}" th:value="${t.id}" th:text="${t.nom}"
+                                    th:selected="${#lists.contains(m.techniqueMonstre, t)}"></option>
+                        </select>
+                    </td>
+
+                    <td>
+                        <select name="zoneIds" class="form-select" th:attr="form=${'upd_' + m.id}" multiple size="5">
+                            <option th:each="z : ${zones}" th:value="${z.id}" th:text="${z.nom}"
+                                    th:selected="${#lists.contains(m.zones, z)}"></option>
+                        </select>
+                    </td>
+
+                    <td class="text-end">
+                        <!-- Formulaire de mise à jour -->
+                        <form th:attr="id=${'upd_' + m.id}"
+                              th:action="@{'/admin/monstre/' + ${m.id} + '/update'}" method="post"></form>
+                        <input type="hidden" th:form="${'upd_' + m.id}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <button type="submit" class="btn btn-sm btn-primary"
+                                th:attr="form=${'upd_' + m.id}">Mettre à jour
+                        </button>
+
+                        <!-- Formulaire de suppression -->
+                        <form th:action="@{'/admin/monstre/' + ${m.id} + '/delete'}" method="post" class="d-inline">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit" class="btn btn-sm btn-outline-danger ms-2"
+                                    onclick="return confirm('Supprimer ce monstre ?');">Supprimer
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</html>
